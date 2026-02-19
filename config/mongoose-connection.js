@@ -1,8 +1,12 @@
 const mongoose = require(`mongoose`);
+const config = require(`config`);
+const debug = require("debug")("development:mongoose");
 
-mongoose.connect(`mongodb://127.0.0.1:27017/dump`)
+
+mongoose
+    .connect(`${config.get("MONGO_URI")}/dump`)
     .then(() => {
-        console.log("connected ");
+        debug("connected");
     })
     .catch((err) => {
         console.log(err);
